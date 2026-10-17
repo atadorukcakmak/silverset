@@ -81,6 +81,15 @@
     });
   }
 
+  /* ============ Pre-select the area of interest from CTA links ============ */
+
+  const sectorSelect = document.getElementById("f-sector");
+  document.querySelectorAll("a[data-sector]").forEach((a) =>
+    a.addEventListener("click", () => {
+      if (sectorSelect) sectorSelect.value = a.dataset.sector;
+    })
+  );
+
   /* ============ Init ============ */
 
   document.getElementById("year").textContent = new Date().getFullYear();
